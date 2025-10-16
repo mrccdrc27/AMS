@@ -75,7 +75,6 @@ WSGI_APPLICATION = 'consumables.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-"""
 if 'DATABASE_URL' in os.environ:
     logger.info(f"Using DATABASE_URL from environment")
     DATABASES = {
@@ -97,16 +96,6 @@ else:
             'PORT': '45721',
         }
     }
-"""
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'ams_consumables',
-        'USER': 'postgres',
-        'PASSWORD': 'capstone',
-        'HOST': 'localhost',
-    }
-}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -168,11 +157,11 @@ CORS_ALLOWED_ORIGINS = [
 # Add your Railway domain to CSRF_TRUSTED_ORIGINS with the exact format
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
+    'https://capstone1-production-1c05.up.railway.app',
     'https://consumables-service-production.up.railway.app',
     'https://consumables.service.production.up.railway.app',
     'https://consumables-service-production-up.railway.app',
     'https://consumables.service.production-up.railway.app',
-    'https://capstone1-production-1c05.up.railway.app',
 ]
 
 # REST Framework settings

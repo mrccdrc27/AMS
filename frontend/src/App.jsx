@@ -12,9 +12,10 @@ import Products from "./pages/Assets/Products";
 import ProductsRegistration from "./pages/Assets/ProductsRegistration";
 import Assets from "./pages/Assets/Assets";
 import AssetsRegistration from "./pages/Assets/AssetsRegistration";
+import AssetViewPage from "./pages/Assets/AssetViewPage";
 import CheckInAsset from "./pages/Assets/CheckInAsset";
 import CheckOutAsset from "./pages/Assets/CheckOutAsset";
-import ApprovedTickets from "./pages/Assets/ApprovedTickets";
+import Tickets from "./pages/Tickets/Tickets";
 import Accessories from "./pages/Accessories/Accessories";
 import AccessoriesRegistration from "./pages/Accessories/AccessoriesRegistration";
 import CheckinAccessory from "./pages/Accessories/CheckinAccessory";
@@ -33,9 +34,9 @@ import PerformAudits from "./pages/asset-audit/PerformAudits";
 import ScheduleRegistration from "./pages/asset-audit/ScheduleRegistration";
 import EditAudits from "./pages/asset-audit/EditAudits";
 import ViewAudits from "./pages/asset-audit/ViewAudits";
-import AssetRepairs from "./pages/Repair/Maintenance";
-import MaintenanceRegistration from "./pages/Repair/MaintenanceRegistration";
-import EditMaintenance from "./pages/Repair/EditMaintenance";
+import Repairs from "./pages/Repair/Repairs";
+import RepairRegistration from "./pages/Repair/RepairRegistration";
+import RepairEdit from "./pages/Repair/RepairEdit";
 import Consumables from "./pages/Consumables/Consumables";
 import ConsumablesRegistration from "./pages/Consumables/ConsumablesRegistration";
 import PasswordResetRequest from "./pages/PasswordResetRequest";
@@ -61,11 +62,14 @@ import ViewSupplier from "./pages/More/ViewSupplier";
 import SupplierTableDetails from "./pages/More/SupplierTableDetails";
 import SupplierRegistration from "./pages/More/SupplierRegistration";
 import SupplierEdit from "./pages/More/SupplierEdit";
+import SupplierDetails from "./pages/More/supplier-details/SupplierDetails";
+import SupplierAsset from "./pages/More/supplier-details/SupplierAsset";
+import SupplierComponent from "./pages/More/supplier-details/SupplierComponent";
 import ViewStatus from "./pages/More/ViewStatus";
 import StatusRegistration from "./pages/More/StatusRegistration";
 import StatusEdit from "./pages/More/StatusEdit";
 import StatusDetails from "./pages/More/StatusDetails";
-import ViewDepreciations from "./pages/More/ViewDepreciations";
+import Depreciations from "./pages/More/Depreciations";
 import DepreciationRegistration from "./pages/More/DepreciationRegistration";
 import DepreciationEdit from "./pages/More/DepreciationEdit";
 import RecycleBin from "./pages/More/RecycleBin";
@@ -137,6 +141,18 @@ function App() {
             element={<SupplierRegistration />}
           />
           <Route
+            path="/More/SupplierDetails/:id"
+            element={<SupplierDetails />}
+          />
+          <Route
+            path="/More/SupplierDetails/:id/assets"
+            element={<SupplierAsset />}
+          />
+          <Route
+            path="/More/SupplierDetails/:id/components"
+            element={<SupplierComponent />}
+          />
+          <Route
             path="/More/SupplierTableDetails"
             element={<SupplierTableDetails />}
           />
@@ -148,18 +164,21 @@ function App() {
           <Route path="/More/StatusEdit/:id" element={<StatusEdit />} />
           <Route path="/More/StatusDetails/:id" element={<StatusDetails />} />
           <Route
-            path="/More/ViewDepreciations"
-            element={<ViewDepreciations />}
+            path="/More/Depreciations"
+            element={<Depreciations />}
           />
           <Route
-            path="/More/DepreciationRegistration"
+            path="/More/Depreciations/DepreciationRegistration"
             element={<DepreciationRegistration />}
           />
           <Route
-            path="/More/DepreciationEdit/:id"
+            path="/More/Depreciations/DepreciationEdit"
             element={<DepreciationEdit />}
           />
-          <Route path="/More/RecycleBin" element={<RecycleBin />} />
+          <Route
+            path="/More/RecycleBin"
+            element={<RecycleBin />}
+          />
         </Route>
 
         {/* Place here all the routes that accessible only for admin and operator */}
@@ -167,6 +186,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
           <Route path="/assets" element={<Assets />} />
+          <Route path="/assets/view/:id" element={<AssetViewPage />} />
           <Route path="/assets/check-in/:id" element={<CheckInAsset />} />
           <Route path="/assets/check-out/:id" element={<CheckOutAsset />} />
           <Route path="/components" element={<Components />} />
@@ -183,16 +203,16 @@ function App() {
             element={<CheckInComponent />}
           />
           <Route
-            path="/dashboard/Repair/Maintenance"
-            element={<AssetRepairs />}
+            path="/Repairs/"
+            element={<Repairs />}
           />
           <Route
-            path="/dashboard/Repair/MaintenanceRegistration"
-            element={<MaintenanceRegistration />}
+            path="/Repairs/RepairRegistration"
+            element={<RepairRegistration />}
           />
           <Route
-            path="/dashboard/Repair/EditMaintenance"
-            element={<EditMaintenance />}
+            path="/Repairs/RepairEdit"
+            element={<RepairEdit />}
           />
           <Route path="/audits/" element={<AssetAudits />} />
           <Route path="/audits/overdue" element={<OverdueAudits />} />
@@ -202,7 +222,7 @@ function App() {
           <Route path="/audits/schedule" element={<ScheduleRegistration />} />
           <Route path="/audits/edit" element={<EditAudits />} />
           <Route path="/audits/view" element={<ViewAudits />} />
-          <Route path="/approved-tickets" element={<ApprovedTickets />} />
+          <Route path="/approved-tickets" element={<Tickets />} />
           <Route path="/upcoming-end-of-life" element={<UpcomingEndOfLife />} />
           <Route path="/warranties" element={<ExpiringWarranties />} />
           <Route path="/reached-end-of-life" element={<ReachedEndOfLife />} />
