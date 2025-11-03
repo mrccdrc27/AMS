@@ -4,7 +4,7 @@ import "../styles/Login.css";
 import "../styles/LoadingButton.css";
 import Alert from "../components/Alert";
 import { useForm } from "react-hook-form";
-import authService from "../services/auth-service";
+import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
 import LoadingButton from "../components/LoadingButton";
 import eyeOpen from "../assets/icons/eye-open.svg";
@@ -14,6 +14,7 @@ import AssetImage from "../assets/img/pageimg6.png";
 
 function Login() {
   const navigate = useNavigate();
+  const { login, hasAuth, loading } = useAuth();
   const [isInvalidCredentials, setInvalidCredentials] = useState(null);
   const [isSubmitting, setSubmitting] = useState(false);
   const [isShowPassword, setShowPassword] = useState(false);
@@ -30,22 +31,29 @@ function Login() {
 
   const password = watch("password", "");
 
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (hasAuth && !loading) {
+      navigate("/dashboard");
+    }
+  }, [hasAuth, loading, navigate]);
+
   const submission = async (data) => {
     const { email, password } = data;
     setSubmitting(true);
 
     try {
-      const success = await authService.login(email, password);
+      const result = await login(email, password);
 
-      if (success) {
+      if (result.success) {
         setInvalidCredentials(false);
-
         navigate("/dashboard");
       } else {
         setInvalidCredentials(true);
       }
     } catch (error) {
-      console.log("login failed!");
+      console.log("login failed!", error);
+      setInvalidCredentials(true);
     } finally {
       setSubmitting(false);
     }
@@ -66,15 +74,8 @@ function Login() {
     }
   }, [password]);
 
-  // Determine if there is any active admin
-  useEffect(() => {
-    const hasActiveAdmin = async () => {
-      const fetchedData = await authService.hasActiveAdmin();
-      setActiveAdmin(fetchedData);
-    };
-
-    hasActiveAdmin();
-  }, []);
+  // Note: hasActiveAdmin check removed as it's handled by the new auth system
+  // The register route will be available based on system configuration
 
   return (
     <>
@@ -152,18 +153,6 @@ function Login() {
               {!isSubmitting ? "Log In" : "Verifying..."}
             </button>
           </form>
-
-          {!hasActiveAdmin && (
-            <div className="form-btn">
-              <button
-                type="button"
-                onClick={() => navigate("/register")}
-                className="register-btn"
-              >
-                Register
-              </button>
-            </div>
-          )}
 
           <a onClick={() => navigate("/request/password_reset")}>
             Forgot Password?

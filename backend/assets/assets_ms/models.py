@@ -129,7 +129,7 @@ def generate_asset_id(sender, instance, **kwargs):
 class AssetCheckout(models.Model):
     asset = models.ForeignKey(Asset, on_delete=models.CASCADE, related_name='asset_checkouts', limit_choices_to={'is_deleted': False})
     checkout_to = models.PositiveIntegerField()
-    location = models.CharField()
+    location = models.CharField(max_length=50)
     checkout_date = models.DateField()
     return_date = models.DateField()
     condition = models.PositiveSmallIntegerField(

@@ -95,7 +95,7 @@ if os.getenv("ASSETS_DATABASE_URL"):
             conn_max_age=600
         )
     }
-else:
+elif os.getenv("ASSETS_DB_NAME"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -104,6 +104,13 @@ else:
             "PASSWORD": os.getenv("ASSETS_DB_PASSWORD"),
             "HOST": os.getenv("ASSETS_DB_HOST"),
             "PORT": os.getenv("ASSETS_DB_PORT"),
+        }
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
 
@@ -179,4 +186,4 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = get_list("ASSETS_CORS_ALLOWED_ORIGINS")
 CSRF_TRUSTED_ORIGINS = get_list("ASSETS_CSRF_TRUSTED_ORIGINS")
 
-print("Loaded DB host:", os.getenv("ASSETS_DB_HOST"))
+# print("Loaded DB host:", os.getenv("ASSETS_DB_HOST"))

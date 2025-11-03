@@ -134,7 +134,7 @@ if os.getenv("AUTH_DATABASE_URL"):
             conn_max_age=600
         )
     }
-else:
+elif os.getenv("AUTH_DB_NAME"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -143,6 +143,13 @@ else:
             "PASSWORD": os.getenv("AUTH_DB_PASSWORD"),
             "HOST": os.getenv("AUTH_DB_HOST"),
             "PORT": os.getenv("AUTH_DB_PORT"),
+        }
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
 
